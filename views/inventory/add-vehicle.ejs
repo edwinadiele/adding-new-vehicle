@@ -1,0 +1,23 @@
+<h2>Add Vehicle</h2>
+<% if (message) { %>
+  <div class="alert"><%= message %></div>
+<% } %>
+
+<form name="vehicleForm" action="/inventory/add-vehicle" method="POST" onsubmit="return validateVehicleForm()">
+  <input type="text" name="inv_make" placeholder="Make" value="<%= sticky ? sticky.inv_make : '' %>">
+  <input type="text" name="inv_model" placeholder="Model" value="<%= sticky ? sticky.inv_model : '' %>">
+  <input type="number" name="inv_year" placeholder="Year" value="<%= sticky ? sticky.inv_year : '' %>">
+  <textarea name="inv_description" placeholder="Description"><%= sticky ? sticky.inv_description : '' %></textarea>
+  <input type="text" name="inv_image" placeholder="Image URL" value="<%= sticky ? sticky.inv_image : '' %>">
+  <input type="text" name="inv_thumbnail" placeholder="Thumbnail URL" value="<%= sticky ? sticky.inv_thumbnail : '' %>">
+  <input type="number" name="inv_price" placeholder="Price" value="<%= sticky ? sticky.inv_price : '' %>">
+  <input type="number" name="inv_miles" placeholder="Mileage" value="<%= sticky ? sticky.inv_miles : '' %>">
+  <select name="classification_id">
+    <option value="">Select Classification</option>
+    <% classifications.forEach(c => { %>
+      <option value="<%= c.classification_id %>" <%= sticky && sticky.classification_id == c.classification_id ? 'selected' : '' %>><%= c.classification_name %></option>
+    <% }) %>
+  </select>
+  <button type="submit">Add Vehicle</button>
+</form>
+<script src="/js/validation.js"></script>
